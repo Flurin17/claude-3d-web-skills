@@ -1,0 +1,29 @@
+{
+  "name": "claude-3d-web-skills-gallery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite gallery --port 4390 --host 127.0.0.1 --strictPort",
+    "build": "vite build gallery",
+    "typecheck": "tsc --noEmit -p gallery",
+    "shot": "node skills/verify-scene/scripts/shot.mjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "postprocessing": "^6.39.5",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.186.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "playwright": "1.64.1",
+    "typescript": "^5",
+    "vite": "^8.4.4"
+  }
+}
