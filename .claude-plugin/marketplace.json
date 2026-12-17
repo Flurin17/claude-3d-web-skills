@@ -1,0 +1,11 @@
+{
+  "name": "claude-3d-web-skills",
+  "owner": { "name": "Flurin17" },
+  "plugins": [
+    {
+      "name": "3d-web",
+      "source": "./",
+      "description": "3d-asset: craft procedural React Three Fiber assets with screenshot critique. verify-scene: run, screenshot and play through a web page before calling it done."
+    }
+  ]
+}

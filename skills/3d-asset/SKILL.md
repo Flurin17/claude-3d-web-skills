@@ -12,11 +12,28 @@ This skill assumes React Three Fiber (`@react-three/fiber`, `@react-three/drei`,
 `@react-three/postprocessing`). The same rules apply to plain three.js: swap `useFrame` for your own
 render loop.
 
+## Worked examples
+
+[`examples/`](examples/) next to this file holds complete assets built to this bar. Each is one
+`<Name>.tsx` (with the plan comment at the top) plus helpers in `<Name>/`. Read the one closest to
+your task before starting, and borrow its techniques:
+
+| Example | Shows |
+|---|---|
+| [`DeskLamp`](examples/DeskLamp.tsx) | Lathe shade with rolled rim, helix springs, braided cord along a curve, wood grain canvas texture, a bulb as the motivated key light |
+| [`NeonSign`](examples/NeonSign.tsx) | Hand-authored letter curves as glass tubes, emissive core plus glass sheath, blockout paint, coloured light spill on a procedural brick wall, neon flicker |
+| [`Terrarium`](examples/Terrarium.tsx) | Thick-walled transmissive glass, phyllotaxis succulent from custom leaf geometry, instanced pebbles, displaced moss, window light |
+| [`PocketWatch`](examples/PocketWatch.tsx) | Polished and worn metal with a Lightformer environment, canvas-drawn dial text, bevelled extruded hands, instanced chain links along a curve, live ticking |
+
+The examples import only three, `@react-three/fiber`, `@react-three/drei`, React and
+[`noise.ts`](noise.ts). Each exports a `meta` (camera, background, bloom) and a default component
+taking `{ reduced }`. See [`examples/types.ts`](examples/types.ts).
+
 ## 0. Reuse check
 
 Look for an asset in the project that is close to what you need (an asset index such as `ASSETS.md`,
-a `three/` or `scene/` folder). If one exists, copy and adapt it (new proportions, materials, seed)
-with a `// from …` line at the top. Don't redraw what already exists.
+a `three/` or `scene/` folder), then at the examples above. If one is close, copy and adapt it (new
+proportions, materials, seed) with a `// from …` line at the top. Don't redraw what already exists.
 
 ## 1. Plan before you code
 

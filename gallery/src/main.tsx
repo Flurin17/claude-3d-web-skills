@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, lazy, useMemo, useSyncExternalStore, type ComponentType } from "react";
+import { StrictMode, Suspense, useSyncExternalStore, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
@@ -10,11 +10,10 @@ import type { ExampleMeta, ExampleProps } from "../../skills/3d-asset/examples/t
 type ExampleModule = { default: ComponentType<ExampleProps>; meta: ExampleMeta };
 
 // Every .tsx file in the examples folder is an example. No registry to edit.
-const modules = import.meta.glob<ExampleModule>("../../skills/3d-asset/examples/*.tsx");
-const metas = import.meta.glob<ExampleMeta>("../../skills/3d-asset/examples/*.tsx", { import: "meta", eager: true });
+const modules = import.meta.glob<ExampleModule>("../../skills/3d-asset/examples/*.tsx", { eager: true });
 const nameOf = (path: string) => path.split("/").pop()!.replace(/\.tsx$/, "");
 const examples = Object.keys(modules)
-  .map((path) => ({ name: nameOf(path), path, meta: metas[path] }))
+  .map((path) => ({ name: nameOf(path), path, meta: modules[path].meta }))
   .sort((a, b) => a.name.localeCompare(b.name));
 
 const params = new URLSearchParams(location.search);
@@ -33,7 +32,7 @@ function usePrefersReducedMotion() {
 }
 
 function Viewer({ path, meta }: { path: string; meta: ExampleMeta }) {
-  const Example = useMemo(() => lazy(modules[path]), [path]);
+  const Example = modules[path].default;
   const prefersReduced = usePrefersReducedMotion();
   const reduced = params.get("reduced") === "1" || prefersReduced;
   const bloom = { threshold: 1, intensity: 0.8, radius: 0.7, ...meta.bloom };
@@ -102,7 +101,10 @@ function App() {
   return current ? <Viewer path={current.path} meta={current.meta} /> : <Index />;
 }
 
-createRoot(document.getElementById("root")!).render(
+// Reuse the root when hot reload re-runs this module (it imports every example's meta eagerly).
+const container = document.getElementById("root")! as HTMLElement & { __root?: ReturnType<typeof createRoot> };
+container.__root ??= createRoot(container);
+container.__root.render(
   <StrictMode>
     <App />
   </StrictMode>,

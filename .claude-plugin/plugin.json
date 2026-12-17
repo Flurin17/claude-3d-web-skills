@@ -1,0 +1,9 @@
+{
+  "name": "3d-web",
+  "version": "0.1.0",
+  "description": "Skills for crafting procedural 3D assets in React Three Fiber and verifying web pages and scenes with screenshots.",
+  "author": { "name": "Flurin17" },
+  "repository": "https://github.com/Flurin17/claude-3d-web-skills",
+  "license": "MIT",
+  "keywords": ["three.js", "react-three-fiber", "webgl", "3d", "playwright", "screenshots", "skills"]
+}
